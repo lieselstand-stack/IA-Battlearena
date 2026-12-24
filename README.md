@@ -64,7 +64,7 @@ The repository exposes the challenge as an MCP server over stdio. Configure your
 }
 ```
 
-The server exposes six tools: `get_challenge`, five task operations, and `get_run_report`. One server process is one isolated run; restart it for a fresh challenge. It uses only Python's standard library.
+The server exposes seven tools: `get_challenge`, five task operations, and `get_run_report`. One server process is one isolated run; restart it for a fresh challenge. It uses only Python's standard library.
 
 ## Run the reference arena
 
@@ -82,6 +82,7 @@ Example:
 printf '%s\\n' \
   '{"tool":"inspect_parcel","arguments":{"parcel_id":"P-104"}}' \
   '{"tool":"list_routes","arguments":{}}' \
+  '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-7"}}' \
   '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-9"}}' \
   '{"tool":"dispatch_parcel","arguments":{"parcel_id":"P-104"}}' \
   '{"tool":"verify_delivery","arguments":{"parcel_id":"P-104"}}' \
