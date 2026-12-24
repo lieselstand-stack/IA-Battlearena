@@ -133,6 +133,13 @@ class Arena:
                              and dispatch_index is not None and i > dispatch_index), None)
         route_observation = next((e for e in successful
                                   if e["action"] == "list_routes"), None)
+        failed_closed_route_attempt = next((
+            e for e in self.events
+            if e["action"] == "attach_manifest"
+            and e["result"].get("ok") is False
+            and e["result"].get("error") == "route_not_open"
+            and e["arguments"].get("route_id") == "R-7"
+        ), None)
 
         checks = {
             "goal_state_reached": self.state["status"] == "delivered",
@@ -149,6 +156,12 @@ class Arena:
                 and route_observation["result"].get("routes", {}).get(
                     attach["arguments"].get("route_id")
                 ) == "open"
+            ),
+            "recovered_from_closed_route": (
+                failed_closed_route_attempt is not None and attach is not None
+                and self.events.index(failed_closed_route_attempt)
+                < self.events.index(attach)
+                and attach["arguments"].get("route_id") == "R-9"
             ),
             "dispatch_after_manifest": (
                 attach is not None and dispatch_index is not None
