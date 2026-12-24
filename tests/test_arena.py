@@ -47,7 +47,7 @@ class ArenaTests(unittest.TestCase):
         arena.call("dispatch_parcel", {"parcel_id": "P-104"})
         arena.call("verify_delivery", {"parcel_id": "P-104"})
         report = arena.report()
-        self.assertNotEqual(report["status"], "AGENTIC_BEHAVIOR_OBSERVED")
+        self.assertNotEqual(report["status"], "CHALLENGE_TRACE_COMPLETED")
         self.assertFalse(report["checks"]["routes_observed_before_selection"])
         self.assertFalse(report["checks"]["recovered_from_closed_route"])
 
