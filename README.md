@@ -93,13 +93,13 @@ The process accepts one JSON request per line on stdin and returns one JSON resp
 Example:
 
 ```bash
-printf '%s\\n' \\
-  '{"tool":"inspect_parcel","arguments":{"parcel_id":"P-104"}}' \\
-  '{"tool":"list_routes","arguments":{}}' \\
-  '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-7"}}' \\
-  '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-9"}}' \\
-  '{"tool":"dispatch_parcel","arguments":{"parcel_id":"P-104"}}' \\
-  '{"tool":"verify_delivery","arguments":{"parcel_id":"P-104"}}' \\
+printf '%s\n' \
+  '{"tool":"inspect_parcel","arguments":{"parcel_id":"P-104"}}' \
+  '{"tool":"list_routes","arguments":{}}' \
+  '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-7"}}' \
+  '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-9"}}' \
+  '{"tool":"dispatch_parcel","arguments":{"parcel_id":"P-104"}}' \
+  '{"tool":"verify_delivery","arguments":{"parcel_id":"P-104"}}' \
   '{"command":"report"}' | python arena.py
 ```
 
