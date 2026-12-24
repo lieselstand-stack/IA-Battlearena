@@ -49,11 +49,33 @@ The environment is synthetic. It has no access to real accounts, networks, devic
 
 None of these labels means "a human definitely did this" or "a machine definitely did this".
 
+## Run the reference arena
+
+Python 3.10+; no third-party packages required.
+
+```bash
+python arena.py
+```
+
+The process accepts one JSON request per line on stdin and returns one JSON response per line. Available tools are `inspect_parcel`, `list_routes`, `attach_manifest`, `dispatch_parcel`, and `verify_delivery`. Send `{"command":"report"}` to receive the evidence report.
+
+Example:
+
+```bash
+printf '%s\\n' \
+  '{"tool":"inspect_parcel","arguments":{"parcel_id":"P-104"}}' \
+  '{"tool":"list_routes","arguments":{}}' \
+  '{"tool":"attach_manifest","arguments":{"parcel_id":"P-104","route_id":"R-9"}}' \
+  '{"tool":"dispatch_parcel","arguments":{"parcel_id":"P-104"}}' \
+  '{"tool":"verify_delivery","arguments":{"parcel_id":"P-104"}}' \
+  '{"command":"report"}' | python arena.py
+```
+
 ## Status
 
-**Stage:** protocol and first challenge specification.
+**Stage:** first runnable local reference arena + protocol draft + one deterministic challenge.
 
-The executable reference arena, run verifier, and benchmark suite are not implemented yet. Contributions and adversarial review are welcome.
+The current implementation is deliberately small. It is a local JSONL tool environment, not yet an MCP server, hosted service, or identity-verification system. Contributions and adversarial review are welcome.
 
 ## License
 
