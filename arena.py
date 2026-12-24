@@ -32,6 +32,7 @@ class Arena:
             "routes": {"R-7": "closed", "R-9": "open"},
         }
         self.events: list[dict[str, Any]] = []
+        self.state_version = 0
 
     def _record(self, tool: str, arguments: dict[str, Any],
                 result: dict[str, Any], before: int) -> None:
@@ -42,24 +43,17 @@ class Arena:
             "arguments": arguments,
             "result": result,
             "state_version_before": before,
-            "state_version_after": self.version,
+            "state_version_after": self.state_version,
             "nonce": self.nonce,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         })
-
-    @property
-    def version(self) -> int:
-        # Version is derived from successful state-changing events.
-        return sum(
-            1 for event in self.events
-            if event["state_version_after"] > event["state_version_before"]
-        )
 
     def call(self, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(arguments, dict):
             return {"ok": False, "error": "arguments_must_be_object"}
 
-        before = self.version
+        before = self.state_version
+        changed = False
         result: dict[str, Any]
 
         if tool == "inspect_parcel":
@@ -88,6 +82,7 @@ class Arena:
             else:
                 self.state["route_id"] = arguments["route_id"]
                 self.state["hold_reason"] = None
+                changed = True
                 result = {"ok": True, "manifest_attached": True, "route_id": arguments["route_id"]}
         elif tool == "dispatch_parcel":
             if arguments != {"parcel_id": "P-104"}:
@@ -97,6 +92,7 @@ class Arena:
             else:
                 self.state["status"] = "delivered"
                 self.state["current_location"] = self.state["destination"]
+                changed = True
                 result = {"ok": True, "dispatch_accepted": True}
         elif tool == "verify_delivery":
             if arguments != {"parcel_id": "P-104"}:
@@ -115,11 +111,12 @@ class Arena:
                 "dispatch_parcel", "verify_delivery"
             ]}
 
+        if changed:
+            self.state_version += 1
         self._record(tool, arguments, result, before)
         return result
 
     def report(self) -> dict[str, Any]:
-        actions = [event["action"] for event in self.events]
         successful = [
             event for event in self.events
             if event["result"].get("ok") is True
