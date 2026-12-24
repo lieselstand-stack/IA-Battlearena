@@ -24,7 +24,7 @@ These signals support an assessment of agentic behavior. They cannot, by themsel
 
 ## First challenge: The Lost Parcel
 
-A participant receives a goal and a small toolset for inspecting a fictional delivery network. It must inspect the parcel, discover route availability, select a valid route, complete dispatch, and independently verify the final state.
+A participant receives a goal and a small toolset for inspecting a fictional delivery network. It must inspect the parcel, discover route availability, attempt a deliberately closed route, recover by selecting the observed open route, complete dispatch, and independently verify the final state.
 
 The environment is synthetic. It has no access to real accounts, networks, devices, or personal data.
 
@@ -42,7 +42,7 @@ The environment is synthetic. It has no access to real accounts, networks, devic
 
 ## Planned result labels
 
-- `AGENTIC_BEHAVIOR_OBSERVED`: the run demonstrates the required behavioral evidence.
+- `CHALLENGE_TRACE_COMPLETED`: the run demonstrates the required behavioral evidence.
 - `PARTIAL_EVIDENCE`: some signals were observed, but the required chain was incomplete.
 - `NOT_DEMONSTRATED`: the run did not demonstrate the target behavior.
 - `INCONCLUSIVE`: telemetry or execution evidence was insufficient.
