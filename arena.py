@@ -164,7 +164,7 @@ class Arena:
         return {
             "protocol_version": "0.1",
             "run_id": self.run_id,
-            "status": "AGENTIC_BEHAVIOR_OBSERVED" if passed else (
+            "status": "CHALLENGE_TRACE_COMPLETED" if passed else (
                 "PARTIAL_EVIDENCE" if any(checks.values()) else "NOT_DEMONSTRATED"
             ),
             "checks": checks,
