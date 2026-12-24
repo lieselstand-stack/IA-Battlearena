@@ -49,6 +49,23 @@ The environment is synthetic. It has no access to real accounts, networks, devic
 
 None of these labels means "a human definitely did this" or "a machine definitely did this".
 
+## Connect an MCP-compatible agent
+
+The repository exposes the challenge as an MCP server over stdio. Configure your MCP client to launch:
+
+```json
+{
+  "mcpServers": {
+    "ia-battlearena": {
+      "command": "python",
+      "args": ["ABSOLUTE_PATH_TO_REPOSITORY/mcp_server.py"]
+    }
+  }
+}
+```
+
+The server exposes five task tools and `get_run_report`. One server process is one isolated run; restart it for a fresh challenge. It uses only Python's standard library.
+
 ## Run the reference arena
 
 Python 3.10+; no third-party packages required.
@@ -75,7 +92,7 @@ printf '%s\\n' \
 
 **Stage:** first runnable local reference arena + protocol draft + one deterministic challenge.
 
-The current implementation is deliberately small. It is a local JSONL tool environment, not yet an MCP server, hosted service, or identity-verification system. Contributions and adversarial review are welcome.
+The current implementation is deliberately small. It includes a local JSONL interface and an MCP stdio server. It is not a hosted service or an identity-verification system. Contributions and adversarial review are welcome.
 
 ## License
 
