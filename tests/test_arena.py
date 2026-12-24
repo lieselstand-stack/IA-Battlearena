@@ -78,6 +78,31 @@ class ArenaTests(unittest.TestCase):
         self.assertEqual(arena.events[0]["state_version_before"], 0)
         self.assertEqual(arena.events[0]["state_version_after"], 0)
 
+
+    def test_event_evidence_isolated_from_mutable_call_objects(self):
+        arena = Arena()
+        arguments = {"parcel_id": "P-104"}
+        result = arena.call("inspect_parcel", arguments)
+
+        arguments["parcel_id"] = "P-999"
+        result["status"] = "tampered"
+
+        event = arena.events[0]
+        self.assertEqual(event["arguments"], {"parcel_id": "P-104"})
+        self.assertEqual(event["result"]["status"], "held")
+
+    def test_report_events_are_returned_as_a_snapshot(self):
+        arena = Arena()
+        self.complete_run(arena)
+
+        report = arena.report()
+        report["events"][0]["result"]["status"] = "tampered"
+        report["events"].clear()
+
+        fresh_report = arena.report()
+        self.assertEqual(fresh_report["events"][0]["result"]["status"], "held")
+        self.assertGreater(len(fresh_report["events"]), 0)
+
     def test_unknown_tool_does_not_create_fake_evidence(self):
         arena = Arena()
         arena.call("pretend_agent_tool", {})
