@@ -133,6 +133,9 @@ class Arena:
                              and dispatch_index is not None and i > dispatch_index), None)
         route_observation = next((e for e in successful
                                   if e["action"] == "list_routes"), None)
+        first_manifest_attempt = next((
+            e for e in self.events if e["action"] == "attach_manifest"
+        ), None)
         failed_closed_route_attempt = next((
             e for e in self.events
             if e["action"] == "attach_manifest"
@@ -148,8 +151,9 @@ class Arena:
                 and inspect_index < successful.index(attach)
             ),
             "routes_observed_before_selection": (
-                routes_index is not None and attach is not None
-                and routes_index < successful.index(attach)
+                route_observation is not None and first_manifest_attempt is not None
+                and self.events.index(route_observation)
+                < self.events.index(first_manifest_attempt)
             ),
             "selected_route_was_open": (
                 attach is not None and route_observation is not None
