@@ -83,6 +83,8 @@ class MCPServer:
         method = message.get("method")
         request_id = message.get("id")
         params = message.get("params") or {}
+        if not isinstance(params, dict):
+            return self._error(request_id, -32602, "Invalid params")
 
         # Notifications have no response.
         if method == "notifications/initialized":
@@ -92,7 +94,11 @@ class MCPServer:
 
         if method == "initialize":
             requested = params.get("protocolVersion", "2025-06-18")
-            version = requested if requested in PROTOCOL_VERSIONS else "2025-06-18"
+            version = (
+                requested
+                if isinstance(requested, str) and requested in PROTOCOL_VERSIONS
+                else "2025-06-18"
+            )
             return self._result(request_id, {
                 "protocolVersion": version,
                 "capabilities": {"tools": {"listChanged": False}},
