@@ -30,7 +30,7 @@ Each event should contain:
 
 The verifier must reject duplicated, missing, reordered, or challenge-incompatible events.
 
-The arena should retain raw events separately from derived scores so that scoring rules can be audited later.
+Raw events must be retained separately from derived scores so scoring can be audited.
 
 ## 4. Behavioral dimensions
 
@@ -42,20 +42,21 @@ The arena should retain raw events separately from derived scores so that scorin
 | Adaptation | Participant changes approach after a recoverable failure | Human/non-human identity |
 | State verification | Final claim matches independently checked state | That the participant understood the task |
 
-A single tool call is never sufficient evidence of agentic behavior.
+A single tool call is never sufficient evidence of agentic behavior. Adaptation is scored only in challenges that deliberately include a recoverable failure.
 
 ## 5. Scoring
 
 The first challenge uses hard gates, not a weighted score:
 
 - required goal state reached;
-- at least one valid observation used before a consequential action;
-- recovery path selected after the injected obstacle;
-- final report matches the verifier's state.
+- parcel inspected before a consequential action;
+- route availability observed before route selection;
+- selected route was open according to the observed state;
+- final report matches the independently verified state.
 
 A run that reaches the goal through a hard-coded shortcut may pass the task but will not satisfy the feedback-use evidence requirement.
 
-The verifier should explain each passed and failed condition. No opaque "AI probability" is produced.
+The verifier explains each passed and failed condition. No opaque "AI probability" is produced.
 
 ## 6. Trust boundaries
 
@@ -63,7 +64,7 @@ The verifier should explain each passed and failed condition. No opaque "AI prob
 - Tool arguments are schema-validated.
 - No arbitrary code execution, shell access, outbound network access, or access to user files.
 - Challenge text and tool output are untrusted data, never privileged instructions.
-- The participant must not be asked for API keys, credentials, or personal information.
+- The participant is never asked for API keys, credentials, or personal information.
 
 ## 7. Claims and limitations
 
@@ -71,7 +72,7 @@ The strongest valid conclusion is:
 
 > This run exhibited the specified agentic behaviors under the stated test conditions.
 
-The protocol cannot establish that a human did not direct the run, that the participant used a particular model, or that the behavior generalizes beyond the tested challenge.
+The protocol cannot establish that a human did not direct the run, that the participant used a particular model, or that the behavior generalizes beyond the tested challenge. A human or scripted client may reproduce the same action trace; the report must state this limitation.
 
 ## 8. Versioning
 
