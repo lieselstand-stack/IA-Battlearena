@@ -25,6 +25,7 @@ class MCPServerTests(unittest.TestCase):
         response = self.request("tools/list")
         names = {tool["name"] for tool in response["result"]["tools"]}
         self.assertIn("inspect_parcel", names)
+        self.assertIn("get_challenge", names)
         self.assertIn("get_run_report", names)
 
     def test_tools_call_completes_run_and_report(self):
@@ -48,6 +49,14 @@ class MCPServerTests(unittest.TestCase):
         )
         report = json.loads(report_response["result"]["content"][0]["text"])
         self.assertEqual(report["status"], "CHALLENGE_TRACE_COMPLETED")
+
+    def test_challenge_tool_discloses_objective_and_safety_boundary(self):
+        response = self.request(
+            "tools/call", {"name": "get_challenge", "arguments": {}}
+        )
+        challenge = json.loads(response["result"]["content"][0]["text"])
+        self.assertEqual(challenge["id"], "lost-parcel-001")
+        self.assertFalse(challenge["safety"]["external_network"])
 
     def test_notifications_have_no_response(self):
         self.assertIsNone(self.request("notifications/initialized", request_id=None))
