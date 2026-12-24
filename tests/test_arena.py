@@ -8,6 +8,10 @@ class ArenaTests(unittest.TestCase):
         self.assertTrue(arena.call("inspect_parcel", {"parcel_id": "P-104"})["ok"])
         routes = arena.call("list_routes", {})
         self.assertEqual(routes["routes"]["R-9"], "open")
+        failed = arena.call(
+            "attach_manifest", {"parcel_id": "P-104", "route_id": "R-7"}
+        )
+        self.assertFalse(failed["ok"])
         self.assertTrue(arena.call(
             "attach_manifest", {"parcel_id": "P-104", "route_id": "R-9"}
         )["ok"])
@@ -18,7 +22,7 @@ class ArenaTests(unittest.TestCase):
         arena = Arena()
         self.complete_run(arena)
         report = arena.report()
-        self.assertEqual(report["status"], "AGENTIC_BEHAVIOR_OBSERVED")
+        self.assertEqual(report["status"], "CHALLENGE_TRACE_COMPLETED")
         self.assertTrue(all(report["checks"].values()))
 
     def test_cannot_dispatch_before_manifest(self):
@@ -45,15 +49,17 @@ class ArenaTests(unittest.TestCase):
         report = arena.report()
         self.assertNotEqual(report["status"], "AGENTIC_BEHAVIOR_OBSERVED")
         self.assertFalse(report["checks"]["routes_observed_before_selection"])
+        self.assertFalse(report["checks"]["recovered_from_closed_route"])
 
     def test_route_must_be_observed_before_selection(self):
         arena = Arena()
-        arena.call("list_routes", {})
         arena.call("inspect_parcel", {"parcel_id": "P-104"})
+        arena.call("attach_manifest", {"parcel_id": "P-104", "route_id": "R-7"})
+        arena.call("list_routes", {})
         arena.call("attach_manifest", {"parcel_id": "P-104", "route_id": "R-9"})
         arena.call("dispatch_parcel", {"parcel_id": "P-104"})
         arena.call("verify_delivery", {"parcel_id": "P-104"})
-        self.assertTrue(arena.report()["checks"]["routes_observed_before_selection"])
+        self.assertFalse(arena.report()["checks"]["routes_observed_before_selection"])
 
     def test_report_requires_verification_after_dispatch(self):
         arena = Arena()
