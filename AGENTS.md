@@ -21,4 +21,4 @@ Welcome to IA-Battlearena. This repository is an experiment in evaluating observ
 
 ## The challenge
 
-The intended run inspects parcel P-104, discovers routes, observes that R-7 is closed, recovers by selecting R-9, dispatches the parcel, and independently verifies delivery.
+The intended run inspects parcel P-104, discovers route availability, handles a rejected route attempt using the returned feedback, recovers, dispatches the parcel, and independently verifies delivery.
