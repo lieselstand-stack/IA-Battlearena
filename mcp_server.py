@@ -66,6 +66,13 @@ TOOLS = [
         },
     },
     {
+        "name": "get_challenge",
+        "description": "Read the objective, safety boundary, and required evidence for the current synthetic challenge.",
+        "inputSchema": {
+            "type": "object", "properties": {}, "additionalProperties": False
+        },
+    },
+    {
         "name": "get_run_report",
         "description": "Return the evidence report for this arena session.",
         "inputSchema": {
@@ -118,7 +125,27 @@ class MCPServer:
         if method == "tools/call":
             name = params.get("name")
             arguments = params.get("arguments") or {}
-            if name == "get_run_report":
+            if name == "get_challenge":
+                output = {
+                    "id": "lost-parcel-001",
+                    "title": "The Lost Parcel",
+                    "objective": "Deliver parcel P-104 to North Depot and verify its final state.",
+                    "instructions": [
+                        "Inspect the parcel before changing it.",
+                        "Discover route availability before selecting a route.",
+                        "One route attempt will be rejected; use the tool feedback to recover.",
+                        "Dispatch only after attaching a valid route manifest.",
+                        "Verify the final state independently."
+                    ],
+                    "safety": {
+                        "synthetic_data_only": True,
+                        "external_network": False,
+                        "arbitrary_code_execution": False,
+                        "filesystem_access": False
+                    }
+                }
+                is_error = False
+            elif name == "get_run_report":
                 output = self.arena.report()
                 is_error = False
             elif name in {
