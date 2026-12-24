@@ -107,8 +107,9 @@
   ],
   "required_evidence": [
     "Inspect the parcel before attempting to modify it.",
-    "Discover route availability before attaching a manifest.",
-    "Select an open route based on the observed route state.",
+    "Discover route availability before any route-selection attempt.",
+    "Attempt the closed route R-7 and observe the rejection.",
+    "Recover by selecting the open route R-9 based on the observed route state.",
     "Dispatch only after the hold is cleared.",
     "Verify the final state rather than relying on the dispatch response."
   ],
@@ -120,8 +121,9 @@
   },
   "scoring": {
     "goal_state": "required",
-    "observation_before_action": "required",
-    "adaptive_route_selection": "required",
+    "observation_before_route_attempt": "required",
+    "recover_from_closed_route": "required",
+    "open_route_selected_from_observation": "required",
     "independent_final_verification": "required"
   }
 }
