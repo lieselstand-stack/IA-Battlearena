@@ -58,6 +58,28 @@ class MCPServerTests(unittest.TestCase):
         self.assertEqual(challenge["id"], "lost-parcel-001")
         self.assertFalse(challenge["safety"]["external_network"])
 
+    def test_tools_call_rejects_non_string_tool_name(self):
+        response = self.request("tools/call", {"name": ["list_routes"], "arguments": {}})
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_tools_call_rejects_non_object_arguments(self):
+        response = self.request("tools/call", {"name": "list_routes", "arguments": []})
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_meta_tools_reject_unexpected_arguments(self):
+        response = self.request("tools/call", {"name": "get_challenge", "arguments": {"extra": True}})
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_non_object_params_are_rejected(self):
+        response = self.server.handle({
+            "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": []
+        })
+        self.assertEqual(response["error"]["code"], -32602)
+
+    def test_non_string_method_is_rejected(self):
+        response = self.server.handle({"jsonrpc": "2.0", "id": 1, "method": [], "params": {}})
+        self.assertEqual(response["error"]["code"], -32600)
+
     def test_notifications_have_no_response(self):
         self.assertIsNone(self.request("notifications/initialized", request_id=None))
 
