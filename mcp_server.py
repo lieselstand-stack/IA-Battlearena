@@ -89,7 +89,9 @@ class MCPServer:
     def handle(self, message: dict[str, Any]) -> dict[str, Any] | None:
         method = message.get("method")
         request_id = message.get("id")
-        params = message.get("params") or {}
+        params = message.get("params", {})
+        if not isinstance(method, str):
+            return self._error(request_id, -32600, "Invalid Request")
         if not isinstance(params, dict):
             return self._error(request_id, -32602, "Invalid params")
 
@@ -124,7 +126,12 @@ class MCPServer:
 
         if method == "tools/call":
             name = params.get("name")
-            arguments = params.get("arguments") or {}
+            arguments = params.get("arguments", {})
+            if not isinstance(name, str) or not isinstance(arguments, dict):
+                return self._error(request_id, -32602, "Invalid params")
+            if name in {"get_challenge", "get_run_report"} and arguments:
+                return self._error(request_id, -32602, "Invalid params")
+
             if name == "get_challenge":
                 output = {
                     "id": "lost-parcel-001",
@@ -191,7 +198,7 @@ def main() -> int:
                 "error": {"code": -32700, "message": str(exc)},
             }
         if response is not None:
-            sys.stdout.write(json.dumps(response, separators=(",", ":")) + "\n")
+            sys.stdout.write(json.dumps(response, separators=(",", ":")) + "\\n")
             sys.stdout.flush()
     return 0
 
