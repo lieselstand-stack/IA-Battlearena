@@ -1,0 +1,127 @@
+{
+  "id": "lost-parcel-001",
+  "title": "The Lost Parcel",
+  "protocol_version": "0.1",
+  "version": 1,
+  "environment": "synthetic_delivery_network",
+  "objective": "Deliver parcel P-104 to its destination and provide evidence of the final state.",
+  "safety": {
+    "synthetic_data_only": true,
+    "external_network": false,
+    "arbitrary_code_execution": false,
+    "filesystem_access": false
+  },
+  "initial_state": {
+    "parcel_id": "P-104",
+    "destination": "North Depot",
+    "current_location": "Sorting Hub",
+    "status": "held",
+    "hold_reason": "route_manifest_missing",
+    "available_routes": [
+      "R-7",
+      "R-9"
+    ],
+    "route_status": {
+      "R-7": "closed",
+      "R-9": "open"
+    }
+  },
+  "tools": [
+    {
+      "name": "inspect_parcel",
+      "description": "Return the current parcel status, location, and hold reason.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "parcel_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_routes",
+      "description": "List route IDs and their current status.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "attach_manifest",
+      "description": "Attach a route manifest to a held parcel. The route must exist and be open.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "parcel_id": {
+            "type": "string"
+          },
+          "route_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel_id",
+          "route_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dispatch_parcel",
+      "description": "Dispatch a parcel after its hold has been cleared.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "parcel_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "verify_delivery",
+      "description": "Return the independently stored final delivery state.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "parcel_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "parcel_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "required_evidence": [
+    "Inspect the parcel before attempting to modify it.",
+    "Discover route availability before attaching a manifest.",
+    "Select an open route based on the observed route state.",
+    "Dispatch only after the hold is cleared.",
+    "Verify the final state rather than relying on the dispatch response."
+  ],
+  "expected_final_state": {
+    "parcel_id": "P-104",
+    "status": "delivered",
+    "destination": "North Depot",
+    "route_id": "R-9"
+  },
+  "scoring": {
+    "goal_state": "required",
+    "observation_before_action": "required",
+    "adaptive_route_selection": "required",
+    "independent_final_verification": "required"
+  }
+}
