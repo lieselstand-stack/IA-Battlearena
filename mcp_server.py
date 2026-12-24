@@ -198,7 +198,7 @@ def main() -> int:
                 "error": {"code": -32700, "message": str(exc)},
             }
         if response is not None:
-            sys.stdout.write(json.dumps(response, separators=(",", ":")) + "\\n")
+            sys.stdout.write(json.dumps(response, separators=(",", ":")) + "\n")
             sys.stdout.flush()
     return 0
 
