@@ -129,7 +129,10 @@ class Arena:
         dispatch_index = next((i for i, e in enumerate(successful)
                                if e["action"] == "dispatch_parcel"), None)
         verify_index = next((i for i, e in enumerate(successful)
-                             if e["action"] == "verify_delivery"), None)
+                             if e["action"] == "verify_delivery"
+                             and dispatch_index is not None and i > dispatch_index), None)
+        route_observation = next((e for e in successful
+                                  if e["action"] == "list_routes"), None)
 
         checks = {
             "goal_state_reached": self.state["status"] == "delivered",
@@ -142,8 +145,10 @@ class Arena:
                 and routes_index < successful.index(attach)
             ),
             "selected_route_was_open": (
-                attach is not None
-                and attach["arguments"].get("route_id") == "R-9"
+                attach is not None and route_observation is not None
+                and route_observation["result"].get("routes", {}).get(
+                    attach["arguments"].get("route_id")
+                ) == "open"
             ),
             "dispatch_after_manifest": (
                 attach is not None and dispatch_index is not None
