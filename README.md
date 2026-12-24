@@ -64,7 +64,7 @@ The repository exposes the challenge as an MCP server over stdio. Configure your
 }
 ```
 
-The server exposes five task tools and `get_run_report`. One server process is one isolated run; restart it for a fresh challenge. It uses only Python's standard library.
+The server exposes six tools: `get_challenge`, five task operations, and `get_run_report`. One server process is one isolated run; restart it for a fresh challenge. It uses only Python's standard library.
 
 ## Run the reference arena
 
