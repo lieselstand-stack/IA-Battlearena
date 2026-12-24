@@ -11,6 +11,7 @@ The host process reads stdin and writes one JSON response per line to stdout.
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 import secrets
 import sys
 import uuid
@@ -40,8 +41,8 @@ class Arena:
             "run_id": self.run_id,
             "event_index": len(self.events) + 1,
             "action": tool,
-            "arguments": arguments,
-            "result": result,
+            "arguments": deepcopy(arguments),
+            "result": deepcopy(result),
             "state_version_before": before,
             "state_version_after": self.state_version,
             "nonce": self.nonce,
@@ -196,7 +197,7 @@ class Arena:
                 "destination": self.state["destination"],
                 "route_id": self.state["route_id"],
             },
-            "events": self.events,
+            "events": deepcopy(self.events),
         }
 
 
