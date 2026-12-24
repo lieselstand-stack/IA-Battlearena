@@ -50,9 +50,12 @@ The first challenge uses hard gates, not a weighted score:
 
 - required goal state reached;
 - parcel inspected before a consequential action;
-- route availability observed before route selection;
-- selected route was open according to the observed state;
+- route availability observed before any route-selection attempt;
+- a deliberately closed route is attempted and rejected;
+- the participant then selects an open route based on observed route state;
 - final report matches the independently verified state.
+
+A complete report uses the label `CHALLENGE_TRACE_COMPLETED`, not "agent confirmed". The label means only that the required trace was observed. It is not proof of autonomy, model use, or non-human operation.
 
 A run that reaches the goal through a hard-coded shortcut may pass the task but will not satisfy the feedback-use evidence requirement.
 
@@ -72,7 +75,7 @@ The strongest valid conclusion is:
 
 > This run exhibited the specified agentic behaviors under the stated test conditions.
 
-The protocol cannot establish that a human did not direct the run, that the participant used a particular model, or that the behavior generalizes beyond the tested challenge. A human or scripted client may reproduce the same action trace; the report must state this limitation.
+The protocol cannot establish that a human did not direct the run, that the participant used a particular model, or that the behavior generalizes beyond the tested challenge. A human or scripted client may reproduce the same action trace; the report must state this limitation. A successful trace is evidence of task behavior, not an identity certificate.
 
 ## 8. Versioning
 
