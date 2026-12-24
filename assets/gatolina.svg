@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Gatolina Nyx</title>
+  <desc id="desc">Black cartoon cat with golden eyes, purple hoodie and a coffee mug, mascot of IA-Battlearena.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17102d"/><stop offset="1" stop-color="#39205f"/></linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#54218a"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="88" fill="url(#bg)"/>
+  <path d="M34 150V72h78M400 72h78v78M34 362v78h78M400 440h78v-78" fill="none" stroke="#8b5cf6" stroke-width="5" opacity=".7"/>
+  <g fill="#a78bfa" opacity=".5"><circle cx="76" cy="205" r="5"/><circle cx="438" cy="230" r="5"/><circle cx="92" cy="318" r="4"/><circle cx="416" cy="330" r="4"/></g>
+  <path d="M95 464c10-91 68-135 161-135s151 44 161 135" fill="url(#hood)" stroke="#c084fc" stroke-width="7"/>
+  <path d="M163 361l-30 103m216-103 30 103" stroke="#e9d5ff" stroke-width="7" opacity=".7"/>
+  <path d="M118 201 143 53l105 91L354 53l42 151-18 109c-19 63-67 95-122 95-69 0-121-40-136-108z" fill="#0b0a12" stroke="#3c334b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M153 165 166 88l65 62zm207 0-16-77-64 62z" fill="#f59bb7"/>
+  <path d="M164 232c24-34 70-38 105-12-20 31-67 47-105 12zm184 0c-24-34-70-38-105-12 20 31 67 47 105 12z" fill="url(#gold)" stroke="#fbbf24" stroke-width="4"/>
+  <ellipse cx="215" cy="229" rx="8" ry="16" fill="#171019"/><ellipse cx="297" cy="229" rx="8" ry="16" fill="#171019"/>
+  <circle cx="218" cy="223" r="3" fill="#fff"/><circle cx="300" cy="223" r="3" fill="#fff"/>
+  <path d="M239 280q17-16 34 0l-17 16z" fill="#f28ca8"/><path d="M256 296q-2 21-25 24m25-24q2 21 25 24" fill="none" stroke="#b77c88" stroke-width="5" stroke-linecap="round"/>
+  <path d="M151 260q-26 8-38 1m248-1q26 8 38 1" stroke="#d4b5ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M190 352q66 37 132 0" fill="none" stroke="#1b1027" stroke-width="13"/>
+  <path d="M204 380h104l-9 62H213z" fill="#f3e8ff" stroke="#c4b5fd" stroke-width="6"/>
+  <path d="M308 393q40-9 34 24-3 22-35 18" fill="none" stroke="#c4b5fd" stroke-width="8"/>
+  <path d="M238 407q18-19 36 0-18 25-36 0z" fill="#1f1530"/>
+  <path d="M251 407l-5 12m18-12 5 12" stroke="#f3e8ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M252 366q-14-17 0-28m20 28q-14-17 0-28" fill="none" stroke="#e9d5ff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <path d="M256 323l-9 14h18z" fill="#fbbf24"/>
+  <text x="256" y="493" fill="#e9d5ff" font-family="system-ui,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="3">GATOLINA NYX</text>
+</svg>
